@@ -1,0 +1,15 @@
+{
+  "name": "qa-portfolio-cypress-swaglabs",
+  "version": "1.0.0",
+  "description": "Automação de testes E2E do Swag Labs com Cypress",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run --spec \"cypress/e2e/0*.cy.js\"",
+    "test:bugs": "cypress run --spec \"cypress/e2e/bugs/*.cy.js\""
+  },
+  "author": "Caio Marcelo Brunelli da Silva",
+  "license": "MIT",
+  "devDependencies": {
+    "cypress": "^16.5.0"
+  }
+}
