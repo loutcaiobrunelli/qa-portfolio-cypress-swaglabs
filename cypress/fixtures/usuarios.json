@@ -1,0 +1,7 @@
+{
+  "padrao": { "usuario": "standard_user", "senha": "secret_sauce" },
+  "bloqueado": { "usuario": "locked_out_user", "senha": "secret_sauce" },
+  "problema": { "usuario": "problem_user", "senha": "secret_sauce" },
+  "erro": { "usuario": "error_user", "senha": "secret_sauce" },
+  "senhaErrada": { "usuario": "standard_user", "senha": "senha_errada" }
+}
