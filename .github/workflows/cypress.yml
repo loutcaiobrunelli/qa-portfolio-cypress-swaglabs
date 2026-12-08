@@ -1,0 +1,57 @@
+name: Testes E2E Cypress
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 11 * * 1'
+  workflow_dispatch:
+
+jobs:
+  regressao:
+    name: Regressão (standard_user)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rodar testes
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          spec: cypress/e2e/0*.cy.js
+
+      - name: Salvar prints de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-falhas
+          path: cypress/screenshots
+
+  bugs:
+    name: Bugs conhecidos (falham de propósito)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Rodar testes dos bugs
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          spec: cypress/e2e/bugs/*.cy.js
+
+      - name: Salvar prints dos bugs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prints-bugs
+          path: cypress/screenshots
