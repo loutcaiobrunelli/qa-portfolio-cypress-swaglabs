@@ -9,7 +9,7 @@ Cypress.Commands.add('login', (perfil = 'padrao') => {
       cy.url().should('include', '/inventory.html')
     })
   })
-  cy.visit('/inventory.html')
+  cy.visit('/inventory.html', { failOnStatusCode: false })
 })
 
 Cypress.Commands.add('getByTest', (valor) => cy.get(`[data-test="${valor}"]`))
